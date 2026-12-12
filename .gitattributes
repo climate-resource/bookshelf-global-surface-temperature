@@ -1,2 +1,6 @@
+<<<<<<< before updating
 # Upstream snapshots are kept byte for byte, so sources.json digests still match.
+=======
+# Snapshots keep their upstream line endings, so their recorded digests still match.
+>>>>>>> after updating
 inputs/** -text

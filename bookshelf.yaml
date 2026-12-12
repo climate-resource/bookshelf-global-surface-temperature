@@ -16,7 +16,6 @@ defaults:
     Each series is published on its native baseline and on a common set of baselines
     drawn from IPCC AR6 and WMO, with the offsets between them and a README defining both.
   publisher: Climate Resource
-  repository_url: https://github.com/climate-resource/bookshelf-global-surface-temperature
   visibility: public
   authors:
     - name: Jared Lewis
@@ -84,7 +83,11 @@ defaults:
 build:
   notebook: build.py
 
+<<<<<<< before updating
 # One book per monthly snapshot, taken with `scripts/snapshot.py`.
+=======
+# One entry per upstream version. `bookshelf record --book` picks one.
+>>>>>>> after updating
 books:
   - version: "2021.08"
     description: >-

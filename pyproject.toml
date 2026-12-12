@@ -3,9 +3,9 @@ name = "bookshelf-global-surface-temperature"
 version = "0.1.0"
 description = "Observed global mean surface temperature from the major datasets, on their native and common baselines."
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 dependencies = [
-    "bookshelf[publish]>=1.0,<2",
+    "bookshelf[publish]>=1.3,<2",
     "pandas>=2.2",
     "pyyaml>=6",
 ]
