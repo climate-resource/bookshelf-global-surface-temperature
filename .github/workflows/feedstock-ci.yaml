@@ -17,7 +17,7 @@ permissions:
 jobs:
   bookshelf:
     name: Bookshelf
-    uses: climate-resource/copier-bookshelf-dataset/.github/workflows/feedstock-ci.yaml@v0.7.0
+    uses: climate-resource/copier-bookshelf-dataset/.github/workflows/feedstock-ci.yaml@v0.8.0
     with:
       recipes: >-
         bookshelf.yaml

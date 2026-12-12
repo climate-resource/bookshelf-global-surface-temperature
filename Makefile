@@ -2,10 +2,18 @@
 
 .DEFAULT_GOAL := help
 
+<<<<<<< before updating
 # A bundle holds one book, so the version selects both what is recorded and where it lands.
 # CI records every version the recipe declares. Locally you pick one.
 VERSION ?= 2026.10
 BUNDLE := bundle/$(VERSION)
+=======
+# A recipe is one volume and a bundle holds one book of it, so the two select what is recorded.
+# CI records every version of every recipe. Locally you pick one, by default the recipe's first book.
+RECIPE ?= bookshelf.yaml
+VERSION ?= $(shell sed -n 's/^  - version: "\([^"]*\)".*/\1/p' $(RECIPE) | head -n 1)
+BUNDLE := bundle/$(basename $(notdir $(RECIPE)))/$(VERSION)
+>>>>>>> after updating
 
 # A helper script to get short descriptions of each target in the Makefile
 define PRINT_HELP_PYSCRIPT
@@ -32,9 +40,9 @@ checks:  ## run all the linting checks of the codebase
 ruff-fixes:  ## fix the code using ruff
     # format before and after checking so that the formatted stuff is checked and
     # the fixed stuff is formatted
-	uvx ruff@0.17.0 format
-	uvx ruff@0.17.0 check --fix
-	uvx ruff@0.17.0 format
+	uvx ruff@0.17.6 format
+	uvx ruff@0.17.6 check --fix
+	uvx ruff@0.17.6 format
 
 .PHONY: test
 test:  ## run the tests
@@ -57,8 +65,9 @@ initial-setup:  ## prepare a freshly generated feedstock, safe to re-run
 		|| git -c user.name="Jared Lewis" -c user.email="jared.lewis@climate-resource.com" \
 		commit -q -m "Initial scaffold from copier-bookshelf-dataset"
 
-run:  ## Record and validate one book, selected with VERSION=vX.Y.Z
+run:  ## Record and validate one book, selected with RECIPE=bookshelf-NAME.yaml and VERSION=vX.Y.Z
     # --force because rebuilding is the point of this target.
     # A bare `bookshelf record` refuses to replace a bundle that is under review.
-	uv run bookshelf record --force --version $(VERSION) --bundle $(BUNDLE)
+	@[ -n "$(VERSION)" ] || { echo "No version found in $(RECIPE), so pass VERSION=..." >&2; exit 1; }
+	uv run bookshelf record --force --recipe $(RECIPE) --book $(VERSION) --bundle $(BUNDLE)
 	uv run bookshelf validate $(BUNDLE)
